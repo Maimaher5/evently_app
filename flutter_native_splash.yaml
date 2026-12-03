@@ -1,0 +1,21 @@
+flutter_native_splash:
+  color: "#F4F7FF"
+  color_dark: "#000F30"
+  image: "assets/images/Frame_light_final.png"
+  image_dark: "assets/images/Frame_dark_final.png"
+  branding: "assets/images/Logo (1).png"
+  branding_dark: "assets/images/Logo_dark (1).png"
+  fullscreen: true
+
+  android_12:
+    color: "#F4F7FF"
+    color_dark: "#000F30"
+
+    image: "assets/images/Frame_light_final.png"
+    image_dark: "assets/images/Frame_dark_final.png"
+
+    icon_background_color: "#F4F7FF"
+    icon_background_color_dark: "#000F30"
+
+    branding: "assets/images/Logo (1).png"
+    branding_dark: "assets/images/Logo_dark (1).png"
