@@ -37,7 +37,6 @@ class OnBoardingPageState extends State<OnBoardingPage> {
       fit: BoxFit.contain,
     );
   }
-
   Widget _buildDots(ThemeData theme) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
