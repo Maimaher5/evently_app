@@ -26,6 +26,10 @@ class _FavoriteTabState extends State<FavoriteTab> {
   @override
   Widget build(BuildContext context) {
     var userProvider = Provider.of<UserProvider>(context);
+    final userId = userProvider.currentUser?.id;
+    if (userId == null) {
+      return const Center(child: Text('Please log in'));
+    }
     return Column(
       children: [
         CustomTextField(
@@ -40,8 +44,8 @@ class _FavoriteTabState extends State<FavoriteTab> {
         ),
         SizedBox(height: AppSize.getHeight(context)*.02,),
         Expanded(child: StreamBuilder(
-            stream: getEventsStream(userProvider.currentUser!.id),
-          builder: (context, snapshot) {
+            stream: getEventsStream(userId),
+            builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return Center(child: CircularProgressIndicator(),);
             } else if (snapshot.hasError) {

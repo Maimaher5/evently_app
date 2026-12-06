@@ -17,8 +17,10 @@ class EventItem extends StatelessWidget {
   Widget build(BuildContext context) {
     var themeProvider = Provider.of<AppThemeProvider>(context);
     userProvider = Provider.of<UserProvider>(context);
-    bool isFav = event.usersFav.contains(userProvider.currentUser!.id);
+   // bool isFav = event.usersFav.contains(userProvider.currentUser!.id);
    // final date = DateTime;
+    final userId = userProvider.currentUser?.id;
+    final isFav = userId != null && event.usersFav.contains(userId);
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(17),
@@ -104,7 +106,8 @@ class EventItem extends StatelessWidget {
   }
   void toggleFav(Event event)async{
     var collection = FirebaseUtils.getEventCollections();
-    String userId = userProvider.currentUser!.id;
+    final userId = userProvider.currentUser?.id;
+    if (userId == null) return;
     if(event.usersFav.contains(userId)){
       event.usersFav.remove(userId);
     }else{
